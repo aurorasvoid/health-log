@@ -282,6 +282,8 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
 .osrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.osrow ol{margin:6px 0 0;padding-left:18px}.osrow li{margin:3px 0;font-size:.92em;line-height:1.35}
 .osrow>div{padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}.osrow>div.mine{border-color:var(--metal);box-shadow:0 0 0 1px var(--metal)}
 @media(max-width:380px){.osrow{grid-template-columns:1fr}}
+.dsel{display:grid;grid-template-columns:1.6fr .8fr 1fr;gap:8px}
+#news .news-list{margin:6px 0 10px;padding-left:18px}#news .news-list li{margin:4px 0}
 .bodymap .guide{fill:none;stroke:var(--soft);stroke-width:.5;opacity:.4;pointer-events:none}.bodymap .guide circle{fill:var(--soft)}
 .bodymap .out{fill:none;stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:.9;stroke-linejoin:round;pointer-events:none}
 .bodymap text.lr{font-size:8px;letter-spacing:.1em;opacity:.7}
@@ -325,6 +327,7 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
   </header>
   <hr class="rule">
   <section id="view-cal">
+   <div id="news"></div>
    <div id="ciBanner"></div>
    <div class="seg" role="group" aria-label="Calendar view" style="margin-top:14px">
     <button data-mode="month">Month</button><button data-mode="week">Week</button><button data-mode="day">Day</button>
@@ -520,7 +523,7 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
  <form class="sheet" id="recForm">
   <h3 id="recTitle">Add</h3>
   <div id="recFields"></div>
-  <div id="recWhen"><label class="f" for="recDate">Date of this change</label><input type="date" id="recDate"></div>
+  <div id="recWhen"><label class="f" for="recM">Date of this change</label><input type="hidden" id="recDate"><div class="dsel"><select id="recM" aria-label="Month"></select><select id="recD" aria-label="Day"></select><select id="recY" aria-label="Year"></select></div></div>
   <div class="actions">
    <button type="button" class="btn danger" id="recEnd" hidden>Stop</button>
    <span class="sp"></span>
@@ -915,10 +918,16 @@ function openRec(kind,item){recKind=kind;recItem=item||null;const R=REC[kind];
   if(opts){const o=opts();if(v&&!o.includes(v))o.push(v);return`<label class="f" for="r_${k}">${l}</label><select id="r_${k}"><option value=""></option>${o.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select>`}
   return`<label class="f" for="r_${k}">${l}</label><input type="${type||"text"}" id="r_${k}" value="${esc(v)}" placeholder="${esc(ph)}" ${k==="name"?"required":""}>`}).join("");
  $("#recWhen").querySelector("label").textContent=item?"Date of this change":(kind==="meds"?"Date started":kind==="dx"?"Date diagnosed":"Date");
- $("#recDate").value=ymd(new Date());
+ setDsel(ymd(new Date()));
  $("#recEnd").hidden=!item||!!item.ended;$("#recEnd").textContent=R.end;sheet("#rec").open()}
 $$("[data-add]").forEach(b=>b.onclick=()=>openRec(b.dataset.add));
 $("#recCancel").onclick=()=>sheet("#rec").close();
+function setDsel(v){const[y,m,d]=v.split("-").map(Number),Y=new Date().getFullYear();
+ $("#recM").innerHTML=[...Array(12)].map((_,i)=>`<option value="${i+1}"${i+1===m?" selected":""}>${new Date(2000,i,1).toLocaleDateString(undefined,{month:"long"})}</option>`).join("");
+ $("#recY").innerHTML=[...Array(81)].map((_,i)=>Y+1-i).map(x=>`<option${x===y?" selected":""}>${x}</option>`).join("");fillDays(d)}
+function fillDays(keep){const y=+$("#recY").value,m=+$("#recM").value,n=new Date(y,m,0).getDate(),d=Math.min(keep||+$("#recD").value||1,n);
+ $("#recD").innerHTML=[...Array(n)].map((_,i)=>`<option${i+1===d?" selected":""}>${i+1}</option>`).join("");$("#recDate").value=`${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`}
+["#recM","#recY"].forEach(s=>$(s).addEventListener("change",()=>fillDays()));$("#recD").addEventListener("change",()=>fillDays());
 $("#recForm").onsubmit=ev=>{ev.preventDefault();const R=REC[recKind],d=$("#recDate").value||ymd(new Date()),o={};
  for(const[k]of R.fields)o[k]=$("#r_"+k).value.trim();if(!o.name)return;
  if(recItem){const ch=R.fields.filter(([k])=>(recItem[k]||"")!==o[k]).map(([k,l])=>recItem[k]?`${l.toLowerCase()} changed from ${recItem[k]} to ${o[k]||"(blank)"}`:`${l.toLowerCase()} set to ${o[k]}`);
@@ -1098,6 +1107,12 @@ $("#sample").onclick=()=>{const t=new Date(),out=[],mk=(off,o)=>out.push({id:"ex
  entries.push(...out);saveS();save();refreshAll();toast("Example entries added");showTab("cal")};
 $("#unsample").onclick=()=>{entries=entries.filter(e=>!e.example);for(const k of["meds","docs","dx","questions"])S[k]=S[k].filter(x=>!x.example);drawQuestions();saveS();save();refreshAll();storeInfo();toast("Example entries removed")};
 
+/* what's new after an update */
+const APP_VER="1.2",NEWS=["Dates for medications, doctors and diagnoses now let you choose the month, day and year.","You'll see a note like this one whenever Tend gets an update."];
+function drawNews(){const box=$("#news");if(!S.onboarded){if(S.seenVer!==APP_VER){S.seenVer=APP_VER;saveS()}box.innerHTML="";return}
+ if(S.seenVer===APP_VER){box.innerHTML="";return}
+ box.innerHTML=`<div class="panel" style="margin-top:14px"><h3>What's new in Tend</h3><ul class="news-list">${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="actions"><button class="btn primary" id="newsOk">Got it</button></div></div>`;
+ $("#newsOk").onclick=()=>{S.seenVer=APP_VER;saveS();box.innerHTML=""}}
 /* install help: highlight this phone's steps, hide when already installed */
 (()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
  const inst=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;const box=document.getElementById("wInstall");if(!box)return;if(inst){box.hidden=true;return}
@@ -1374,7 +1389,7 @@ if("serviceWorker"in navigator&&location.protocol==="https:"&&!window.claude)nav
 $("#subtitle").textContent=greet();
 drawRTypes();setPreset("30");drawLegend();render();showTab("cal");
 setInterval(()=>{$("#subtitle").textContent=greet();if(tab==="cal")banner()},60000);
-drawScene();drawQuestions();drawLockPanel();drawWelcomeSetup();
+drawNews();drawScene();drawQuestions();drawLockPanel();drawWelcomeSetup();
 if(!S.onboarded){$("#wSkins").innerHTML=skinBtns();sheet("#welcome").open()}
 if(S.lock)openLock("unlock");
 }
