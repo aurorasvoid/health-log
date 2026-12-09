@@ -1,5 +1,5 @@
 // Keeps the app working with no internet. It only caches the app's own files; it never sends your data anywhere.
-const CACHE = "healthlog-v12";
+const CACHE = "healthlog-v13";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "fonts/cormorant.woff2", "fonts/josefin.woff2", "fonts/fraunces.woff2", "fonts/alegreya.woff2", "fonts/fredoka.woff2", "fonts/outfit.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

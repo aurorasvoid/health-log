@@ -277,6 +277,11 @@ body::before{left:-14px;bottom:220px;width:140px;height:140px;opacity:.14;-webki
 section[id^=view-]>h2::after,#calBody>h2::after{width:120px;margin-top:6px;-webkit-mask-position:left center;mask-position:left center}
 section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-mask-size:220px 20px;mask-size:220px 20px;opacity:.5}
 @media print{#navLabel::after,section[id^=view-]::after,section[id^=view-]>h2::after,#calBody>h2::after,body::before,body::after,.panel::after,.panel>h3::after{display:none!important}}
+.install{border:var(--bw) solid var(--line);background:color-mix(in srgb,var(--card) 85%,var(--metal) 6%);border-radius:calc(var(--r) + 2px);padding:14px 16px;margin:4px 0 18px}
+.install h4{margin:0 0 4px;font-family:var(--hf);font-size:1.15rem;color:var(--metal)}.install .lede{margin:0 0 10px}
+.osrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.osrow ol{margin:6px 0 0;padding-left:18px}.osrow li{margin:3px 0;font-size:.92em;line-height:1.35}
+.osrow>div{padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}.osrow>div.mine{border-color:var(--metal);box-shadow:0 0 0 1px var(--metal)}
+@media(max-width:380px){.osrow{grid-template-columns:1fr}}
 .bodymap .guide{fill:none;stroke:var(--soft);stroke-width:.5;opacity:.4;pointer-events:none}.bodymap .guide circle{fill:var(--soft)}
 .bodymap .out{fill:none;stroke:color-mix(in srgb,var(--ink) 55%,transparent);stroke-width:.9;stroke-linejoin:round;pointer-events:none}
 .bodymap text.lr{font-size:8px;letter-spacing:.1em;opacity:.7}
@@ -550,7 +555,15 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
 
 <div class="scrim" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
  <div class="sheet">
-  
+  <section class="install" id="wInstall">
+   <h4>Put Tend on your phone</h4>
+   <p class="lede">Add it to your home screen so it opens like an app and works without internet.</p>
+   <div class="osrow">
+    <div data-os="ios"><b>iPhone</b><ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
+    <div data-os="android"><b>Android</b><ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the <b>⋮</b> menu in the top corner.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li></ol></div>
+   </div>
+   <p class="empty" style="margin:8px 0 0">Then open Tend from its new icon.</p>
+  </section>
   <h3 id="wTitle" style="font-size:calc(1.9em*var(--hs));line-height:1.1;margin:6px 0 8px">Here's how to get around</h3>
   <p>Everything you log stays on this phone, with no account and no tracking. You choose what to share with your doctor.</p>
   <ol class="guide">
@@ -1085,6 +1098,10 @@ $("#sample").onclick=()=>{const t=new Date(),out=[],mk=(off,o)=>out.push({id:"ex
  entries.push(...out);saveS();save();refreshAll();toast("Example entries added");showTab("cal")};
 $("#unsample").onclick=()=>{entries=entries.filter(e=>!e.example);for(const k of["meds","docs","dx","questions"])S[k]=S[k].filter(x=>!x.example);drawQuestions();saveS();save();refreshAll();storeInfo();toast("Example entries removed")};
 
+/* install help: highlight this phone's steps, hide when already installed */
+(()=>{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+ const inst=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;const box=document.getElementById("wInstall");if(!box)return;if(inst){box.hidden=true;return}
+ const m=box.querySelector(ios?'[data-os=ios]':and?'[data-os=android]':null);if(m){m.classList.add("mine");box.querySelector(".osrow").prepend(m)}})();
 /* ---------- theme scenes ---------- */
 /* ---------- theme scenes: painted on the device, nothing is downloaded ---------- */
 function seeded(n){let s=Math.abs(n)%233280;return()=>(s=(s*9301+49297)%233280)/233280}
