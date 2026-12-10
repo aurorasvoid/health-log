@@ -87,7 +87,11 @@ h3{font-size:calc(1.1em*var(--hs));margin:0 0 6px}
 .cell.today{border-color:var(--metal);box-shadow:inset 0 0 0 1px var(--metal)}
 .cell.today .n{color:var(--metal)}
 .cell.sel{background:var(--today)}
-.cell .n{font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums}
+.cell .n{font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:3px}
+.moon{width:11px;height:11px;flex:none;vertical-align:-1px}.moon .md{fill:#4a4d57;stroke:#8a8d96;stroke-width:.8}.moon .ml{fill:#f4efdc}
+.wday .hd .moon{width:13px;height:13px;margin-left:6px;vertical-align:-2px}.moonline{display:flex;align-items:center;gap:8px;color:var(--soft);margin:0 0 10px}.moonline .moon{width:18px;height:18px}
+.switch{position:relative;width:50px;height:30px;border-radius:15px;border:var(--bw,1px) solid var(--line);background:var(--bg2);flex:none;padding:0;transition:background .2s}.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--soft);transition:transform .2s,background .2s}
+.switch[aria-checked=true]{background:var(--metal);border-color:var(--metal)}.switch[aria-checked=true]::after{transform:translateX(20px);background:var(--onMetal)}
 .cell.pred{background-image:radial-gradient(circle at 85% 18%,var(--cycle) 0 3px,transparent 3.5px);border-style:dashed;border-color:color-mix(in srgb,var(--cycle) 75%,transparent)}
 .dots{display:flex;flex-wrap:wrap;gap:3px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
@@ -447,6 +451,7 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
     <div class="opt"><span>Week starts on</span><div class="seg" data-set="weekStart"><button data-v="0">Sunday</button><button data-v="1">Monday</button></div></div>
     <div class="opt"><span>Time format</span><div class="seg" data-set="clock"><button data-v="12">12-hour</button><button data-v="24">24-hour</button></div></div>
     <div class="opt"><span>Open to</span><div class="seg" data-set="startView"><button data-v="month">Month</button><button data-v="week">Week</button><button data-v="day">Day</button></div></div>
+    <div class="opt"><span>Show moon phases</span><button type="button" class="switch" id="sMoon" role="switch" aria-checked="false" aria-label="Show moon phases"></button></div>
    </div>
    <div class="panel">
     <h3>About me</h3>
@@ -581,7 +586,7 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
     <li><b style="display:inline">Evening check-in:</b> pick the time and add a daily reminder to your phone.</li>
     <li><b style="display:inline">What I track:</b> turn categories on or off, or create your own.</li>
     <li><b style="display:inline">Appointment types, stress factors and diet:</b> add your own choices.</li>
-    <li><b style="display:inline">Appearance and calendar:</b> looks, text size, first day of the week and time format.</li>
+    <li><b style="display:inline">Appearance and calendar:</b> looks, text size, first day of the week, time format and moon phases.</li>
     <li><b style="display:inline">App lock:</b> set a passcode.</li><li><b style="display:inline">My data:</b> backups, example entries and deleting everything.</li></ul></div></li>
   </ol>
   <h4 style="margin:22px 0 4px">Set up your health info</h4>
@@ -742,6 +747,14 @@ function greet(){const h=new Date().getHours(),n=(S.name||"").split(" ")[0];retu
 function banner(){const t=ymd(new Date()),eve=nowTime()>=(S.ciTime||"19:30"),show=!S.checkins[t]&&S.ciHide!==t;
  $("#ciBanner").innerHTML=show?`<div class="banner"${eve?"":' style="border-color:var(--line)"'}><svg><use href="#i-moon"/></svg><p>${eve?"<strong>Evening check-in.</strong> ":""}Don't have the energy? Just tap the moon and answer some questions to fill in your day.</p></div><div class="actions" style="margin-top:8px"><button class="btn small primary" id="ciGo">Check in</button><button class="btn small" id="ciSame">Same as yesterday</button><span class="sp"></span><button class="btn small ghost" id="ciHide">Hide for today</button></div>`:"";
  const g=$("#ciGo");if(g){g.onclick=openCheckin;$("#ciSame").onclick=sameAsYesterday;$("#ciHide").onclick=()=>{S.ciHide=t;saveS();banner()}}}
+/* moon phase for a calendar day: 0 new, .5 full */
+function moonPhase(d){const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14),t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12).getTime();return(((t-ref)/864e5)%syn+syn)%syn/syn}
+const MOON_NAMES=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];
+const moonName=p=>MOON_NAMES[Math.round(p*8)%8];
+function moonIcon(d){const p=moonPhase(d),r=6,k=Math.cos(2*Math.PI*p),rx=(r*Math.abs(k)).toFixed(2),wax=p<.5,gib=k<0;
+ const lit=Math.abs(k)>.985&&k>0?"":`<path class="ml" d="${Math.abs(k)>.985?`M0 ${-r}A${r} ${r} 0 1 1 0 ${r}A${r} ${r} 0 1 1 0 ${-r}Z`:`M0 ${-r}A${r} ${r} 0 0 ${wax?1:0} 0 ${r}A${rx} ${r} 0 0 ${wax?(gib?1:0):(gib?0:1)} 0 ${-r}Z`}"/>`;
+ return`<svg class="moon" viewBox="-7 -7 14 14" role="img" aria-label="${moonName(p)}"><title>${moonName(p)}</title><circle class="md" r="${r}"/>${lit}</svg>`}
+const moonOn=()=>S.moon==="on";
 function render(){
  $$(".seg [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
  const map=byDay(),today=ymd(new Date()),ci=on("cycle")?cycleInfo():null,pred=k=>ci&&ci.pred.has(k)&&!(map[k]||[]).some(e=>e.type==="cycle");let h="";
@@ -751,7 +764,7 @@ function render(){
   h='<div class="month">'+[...Array(7)].map((_,i)=>`<div class="dow">${fmt(addDays(s,i),{weekday:"narrow"})}</div>`).join("");
   for(let i=0;i<42;i++){const d=addDays(s,i),k=ymd(d),es=map[k]||[];if(i===35&&d.getMonth()!==cur.getMonth())break;
    const types=[...new Set(es.map(e=>e.type))];
-   h+=`<button class="cell${d.getMonth()!==cur.getMonth()?" out":""}${k===today?" today":""}${k===sel?" sel":""}${pred(k)?" pred":""}" data-day="${k}" aria-label="${esc(fmt(d,{weekday:"long",month:"long",day:"numeric"}))}, ${es.length} entries${pred(k)?", period expected":""}"><span class="n">${d.getDate()}</span><span class="dots">${types.map(t=>`<span class="dot" style="--c:${col(t)}"></span>`).join("")}</span></button>`}
+   h+=`<button class="cell${d.getMonth()!==cur.getMonth()?" out":""}${k===today?" today":""}${k===sel?" sel":""}${pred(k)?" pred":""}" data-day="${k}" aria-label="${esc(fmt(d,{weekday:"long",month:"long",day:"numeric"}))}, ${es.length} entries${pred(k)?", period expected":""}"><span class="n">${d.getDate()}${moonOn()?moonIcon(d):""}</span><span class="dots">${types.map(t=>`<span class="dot" style="--c:${col(t)}"></span>`).join("")}</span></button>`}
   h+="</div>";
   h+=`<h2>${esc(fmt(parse(sel),{weekday:"long",month:"long",day:"numeric"}))}</h2>`+(pred(sel)?'<p class="note">Period may start around now (estimate).</p>':"")+dayList(map[sel]||[],sel);
   if(ci)h+=`<p class="empty" style="margin-top:14px">Next period estimated around ${esc(fmt(parse(ci.next),{month:"long",day:"numeric"}))}, based on ${ci.measured?`your average ${ci.cyc}-day cycle`:"a typical 28-day cycle until more are logged"}. Dashed days are estimates.</p>`;
@@ -761,11 +774,11 @@ function render(){
   h='<div class="week">';
   for(let i=0;i<7;i++){const d=addDays(s,i),k=ymd(d),es=map[k]||[];
    const sl=es.filter(x=>x.type==="sleep"&&x.hours).reduce((a,x)=>a+Number(x.hours),0),mn=es.filter(x=>x.type==="exercise"&&x.minutes).reduce((a,x)=>a+Number(x.minutes),0);
-   h+=`<button class="wday${k===today?" today":""}" data-day="${k}" data-go="day"><div class="hd"><span>${esc(fmt(d,{weekday:"long",month:"short",day:"numeric"}))}</span><span class="empty">${[sl?sl+" h sleep":"",mn?mn+" min active":""].filter(Boolean).join(" · ")}</span></div>${pred(k)?'<span class="note">Period expected (estimate)</span><br>':""}${es.length?es.map(chip).join(""):'<span class="empty">Nothing logged</span>'}</button>`}
+   h+=`<button class="wday${k===today?" today":""}" data-day="${k}" data-go="day"><div class="hd"><span>${esc(fmt(d,{weekday:"long",month:"short",day:"numeric"}))}${moonOn()?moonIcon(d):""}</span><span class="empty">${[sl?sl+" h sleep":"",mn?mn+" min active":""].filter(Boolean).join(" · ")}</span></div>${pred(k)?'<span class="note">Period expected (estimate)</span><br>':""}${es.length?es.map(chip).join(""):'<span class="empty">Nothing logged</span>'}</button>`}
   h+="</div>";
  }else{
   const k=ymd(cur);$("#navLabel").textContent=fmt(cur,{weekday:"long",month:"long",day:"numeric"});
-  h=(pred(k)?'<p class="note">Period expected around now (estimate).</p>':"")+dayList(map[k]||[],k);
+  h=(moonOn()?`<p class="moonline">${moonIcon(cur)}<span>${moonName(moonPhase(cur))}</span></p>`:"")+(pred(k)?'<p class="note">Period expected around now (estimate).</p>':"")+dayList(map[k]||[],k);
  }
  $("#calBody").innerHTML=h;banner();
 }
@@ -987,7 +1000,7 @@ function drawSettings(){
  $("#sStress").innerHTML=STRESS.map(a=>`<button type="button" aria-pressed="true" disabled>${esc(a)}</button>`).join("")+S.stressFactors.map(a=>`<button type="button" aria-pressed="true" data-del="stressFactors" data-v="${esc(a)}" aria-label="Remove ${esc(a)}">${esc(a)} &times;</button>`).join("");
  $("#sDiet").innerHTML=DIETS.map(d=>`<button type="button" data-diet="${esc(d)}" aria-pressed="${S.diet.includes(d)}">${esc(d)}</button>`).join("");
  $("#skins").innerHTML=skinBtns();
- $$("[data-set]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(S[g.dataset.set])===b.dataset.v)));
+ $$("[data-set]").forEach(g=>g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(S[g.dataset.set])===b.dataset.v)));$("#sMoon").setAttribute("aria-checked",String(moonOn()));
  $("#sName").value=S.name||""}
 function refreshAll(){drawSettings();drawLegend();drawRTypes();render()}
 $("#sTypes").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;
@@ -1003,6 +1016,7 @@ $("#sAddCustom").onclick=()=>openBuilder();
 $("#sDiet").onclick=e=>{const b=e.target.closest("[data-diet]");if(!b)return;const d=b.dataset.diet;S.diet=S.diet.includes(d)?S.diet.filter(x=>x!==d):S.diet.concat(d);saveS();b.setAttribute("aria-pressed",S.diet.includes(d))};
 function pickSkin(e){const b=e.target.closest("[data-skin]");if(!b)return;S.skin=b.dataset.skin;saveS();applyS();drawScene();$("#skins").innerHTML=$("#wSkins").innerHTML=skinBtns()}
 $("#skins").onclick=pickSkin;$("#wSkins").onclick=pickSkin;
+$("#sMoon").onclick=()=>{S.moon=moonOn()?"off":"on";saveS();drawSettings();render()};
 $$("[data-set]").forEach(g=>g.onclick=e=>{const b=e.target.closest("button");if(!b)return;S[g.dataset.set]=b.dataset.v;saveS();applyS();drawSettings();if(g.dataset.set==="startView")mode=S.startView;render()});
 $("#sName").oninput=e=>{S.name=e.target.value.trim();saveS();$("#subtitle").textContent=greet()};
 $("#sCiTime").onchange=e=>{S.ciTime=e.target.value||"19:30";saveS();banner()};
@@ -1117,7 +1131,7 @@ $("#sample").onclick=()=>{const t=new Date(),out=[],mk=(off,o)=>out.push({id:"ex
 $("#unsample").onclick=()=>{entries=entries.filter(e=>!e.example);for(const k of["meds","docs","dx","questions"])S[k]=S[k].filter(x=>!x.example);drawQuestions();saveS();save();refreshAll();storeInfo();toast("Example entries removed")};
 
 /* what's new after an update */
-const APP_VER="1.4",NEWS=["The evening check-in now asks what you ate today. Put one food or meal per line.","Gel pen has a new look: neon on black.","Setting a passcode now explains how to stay safe with backups, and \"Forgot passcode?\" works right on the passcode screen.","Doctor reports print cleanly, without the dark picture block.","Your change history now sits in its own scroll box in Settings.","Pop-up screens like the evening check-in now scroll properly on phones.","Dates for medications, doctors and diagnoses now let you choose the month, day and year.","You'll see a note like this one whenever Tend gets an update."];
+const APP_VER="1.5",NEWS=["You can now show moon phases on your calendar. Turn it on in Settings, under Calendar.","The evening check-in now asks what you ate today. Put one food or meal per line.","Gel pen has a new look: neon on black.","Setting a passcode now explains how to stay safe with backups, and \"Forgot passcode?\" works right on the passcode screen.","Doctor reports print cleanly, without the dark picture block.","Your change history now sits in its own scroll box in Settings.","Pop-up screens like the evening check-in now scroll properly on phones.","Dates for medications, doctors and diagnoses now let you choose the month, day and year.","You'll see a note like this one whenever Tend gets an update."];
 function drawNews(){const box=$("#news");if(!S.onboarded){if(S.seenVer!==APP_VER){S.seenVer=APP_VER;saveS()}box.innerHTML="";return}
  if(S.seenVer===APP_VER){box.innerHTML="";return}
  box.innerHTML=`<div class="panel" style="margin-top:14px"><h3>What's new in Tend</h3><ul class="news-list">${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="actions"><button class="btn primary" id="newsOk">Got it</button></div></div>`;
