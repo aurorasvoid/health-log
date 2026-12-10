@@ -1258,7 +1258,7 @@ const SC={
     leafPx(sb[0]+(sd-4)*4,sb[1]+2,a,L,s=>W2*Math.pow(s<.35?.78+.22*s/.35:Math.max(0,(1-s)/.65),.75),snake(sd*13))}
    /* right: hanging creeping jenny in a ribbed slate-blue pot */
    const ovl=W2=>s=>W2*Math.pow(Math.sin(Math.PI*Math.min(1,s*1.02)),.75)*(s<.12?.6+3.3*s:1);
-   const JS=1.4,fx=w*.84,ftop=h*.2,fpw=64*JS,fph=44*JS,FR=seeded(41);
+   const JS=1,fx=w*.85,ftop=h*.17,fpw=64*JS,fph=44*JS,FR=seeded(41);
    c.strokeStyle="#3b4148";c.lineWidth=1;for(const dx of[-.5,0,.5]){c.beginPath();c.moveTo(fx,-2);c.lineTo(fx+dx*fpw*(dx?.98:1),ftop+(dx?1:-8));c.stroke()}
    const jCanvas=()=>{const cv=document.createElement("canvas");cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);const q=cv.getContext("2d");q.scale(dp,dp);return[cv,q]};
    const jleaf=(q,x,y,r,ang,lit)=>{const hue=68+FR()*14,L1=lit*(.9+FR()*.2);q.save();q.translate(x,y);q.rotate(ang);
@@ -1275,7 +1275,7 @@ const SC={
    /* vines behind the pot that spill out at the sides */
    for(let i=0;i<11;i++){const side=i%2?1:-1,k=FR();vineJ(back[1],fx+side*fpw*(.4+k*.12),ftop+2,side>0?.1+FR()*.4:Math.PI-.1-FR()*.4,60+FR()*80,.8)}
    /* mound of leaves filling the top of the pot */
-   {const pts=[];for(let i=0;i<280;i++){const dx=(FR()*2-1)*fpw*.6,cap=Math.sqrt(Math.max(0,1-(dx/(fpw*.62))**2));pts.push([fx+dx,ftop+4-FR()*20*JS*cap])}pts.sort((p,q)=>p[1]-q[1]);for(const[x,y]of pts)jleaf(back[1],x,y,(4+FR()*1.4)*JS,FR()*7,.82+(ftop-y)*.01)}
+   {const pts=[];for(let i=0;i<170;i++){const dx=(FR()*2-1)*fpw*.6,cap=Math.sqrt(Math.max(0,1-(dx/(fpw*.62))**2));pts.push([fx+dx,ftop+4-FR()*20*JS*cap])}pts.sort((p,q)=>p[1]-q[1]);for(const[x,y]of pts)jleaf(back[1],x,y,(4+FR()*1.4)*JS,FR()*7,.82+(ftop-y)*.01)}
    items.push({cv:back[0],x:0,y:0,w,h});
    {const W=Math.round(fpw*dp),H=Math.round(fph*dp),cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),im=x.createImageData(W,H),d=im.data,tint=[104,124,146];
     for(let j=0;j<H;j++)for(let i=0;i<W;i++){const v=j/H,taper=.5-.07*v-.16*Math.max(0,(v-.72)/.28)**2,u=(i/W-.5)/taper;if(Math.abs(u)>1)continue;const nz=Math.sqrt(1-u*u),df=Math.max(0,u*Lg[0]+nz*Lg[2]+.15),ang=Math.asin(u),
