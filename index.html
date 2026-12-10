@@ -39,7 +39,7 @@ LAYOUT: one calm column, view switcher on top, tab bar at the bottom, sheets sli
 --symptom:#a4553f;--medication:#6b7d55;--appointment:#5b6f80;--diet:#a07a3a;--sleep:#6e5f7e;--exercise:#557a6d;--stress:#9a6337;--cycle:#9b5468;--mental:#7b6a95;--other:#7e7468;color-scheme:light}
 [data-skin=ivory]{--hf:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--hs:1;--hw:600;--bg:#f5f0e6;--bg2:#efe9dc;--card:#fffdf8;--ink:#1f241f;--soft:#6a6b60;--line:#e1dacb;--m1:#24503b;--m2:#4c8a68;--m3:#a8d4b6;--metal:#2f6a4c;--onMetal:#fbfaf4;--today:#e9f0e4;
 --symptom:#a8594f;--medication:#5f7d6c;--appointment:#556f97;--diet:#9a7533;--sleep:#6f6296;--exercise:#4f7a79;--stress:#9a6337;--cycle:#9a5577;--mental:#6c5e98;--other:#77736b;color-scheme:light}
-[data-skin=gelpen]{--hf:"Fredoka",var(--sys);--bf:"Fredoka",var(--sys);--hs:1.02;--hw:600;--bg:#fbf1ff;--bg2:#fbf1ff;--card:#ffffff;--ink:#35275a;--soft:#7b6c9c;--line:#35275a;--m1:#ff9ad5;--m2:#b9a4ff;--m3:#8ff0d6;--metal:#9b6bff;--onMetal:#2a1d4a;--today:#fff3c9;--bw:2px;--sh:3px 3px 0 #35275a;--r:16px;
+[data-skin=gelpen]{--hf:"Fredoka",var(--sys);--bf:"Fredoka",var(--sys);--hs:1.02;--hw:600;--bg:#0b0a10;--bg2:#141020;--card:#16131f;--ink:#f6f2ff;--soft:#b7acd8;--line:#3a3150;--m1:#ff3fd2;--m2:#b45cff;--m3:#2ff3ff;--metal:#ff4fd8;--onMetal:#0b0a10;--today:#2a1640;--bw:2px;--sh:3px 3px 0 #2ff3ff;--r:16px;
 --symptom:#ff6f91;--medication:#2fc4a0;--appointment:#4aa3ff;--diet:#ffb238;--sleep:#8c6dff;--exercise:#00b8c4;--stress:#ff8a4c;--cycle:#ff5fc1;--mental:#b06bff;--other:#9b93ad;color-scheme:light}
 [data-skin=denim-old]{--hf:"Outfit",var(--sys);--bf:"Outfit",var(--sys);--hs:1;--hw:600;--bg:#e3e8f0;--bg2:#edf1f7;--card:#f8fafd;--ink:#1b2840;--soft:#5d6a82;--line:#d1d9e6;--m1:#2f4a78;--m2:#4f6fa6;--m3:#a9bde0;--metal:#35548a;--onMetal:#f8fafd;--today:#dde6f5;
 --symptom:#b0605b;--medication:#4f8172;--appointment:#3d6aa8;--diet:#a8823a;--sleep:#6e64a8;--exercise:#3f8a95;--stress:#b07042;--cycle:#a65883;--mental:#7b67b5;--other:#7a7f89;color-scheme:light}
@@ -49,7 +49,7 @@ LAYOUT: one calm column, view switcher on top, tab bar at the bottom, sheets sli
 html,body{margin:0}
 body{background:radial-gradient(120% 60% at 50% -10%,var(--bg2),var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:var(--fs)/1.5 var(--bf);overflow-x:clip;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(86px + env(safe-area-inset-bottom)) env(safe-area-inset-left);-webkit-font-smoothing:antialiased}
-[data-skin=gelpen] body{background:radial-gradient(#e6d3ff 1.3px,transparent 1.6px) 0 0/20px 20px,var(--bg)}
+[data-skin=gelpen] body{background:radial-gradient(#ff4fd833 1.3px,transparent 1.6px) 0 0/20px 20px,radial-gradient(60% 40% at 0% 100%,#2ff3ff14,transparent),radial-gradient(60% 40% at 100% 40%,#b45cff1a,transparent),var(--bg)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--metal);outline-offset:2px}
@@ -82,7 +82,7 @@ h3{font-size:calc(1.1em*var(--hs));margin:0 0 6px}
 .month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .dow{font-size:.72em;color:var(--soft);text-align:center;padding:2px 0 6px;letter-spacing:.06em}
 .cell{background:var(--card);border:var(--bw) solid var(--line);border-radius:12px;min-height:62px;padding:6px;text-align:left;display:flex;flex-direction:column;gap:5px}
-[data-skin=gelpen] .cell{box-shadow:2px 2px 0 var(--ink)}
+[data-skin=gelpen] .cell{box-shadow:2px 2px 0 #b45cff}
 .cell.out{opacity:.35}
 .cell.today{border-color:var(--metal);box-shadow:inset 0 0 0 1px var(--metal)}
 .cell.today .n{color:var(--metal)}
@@ -123,7 +123,7 @@ h3{font-size:calc(1.1em*var(--hs));margin:0 0 6px}
 @media(prefers-reduced-motion:no-preference){.scrim.open .sheet{animation:up .26s cubic-bezier(.2,.9,.3,1.15)}@keyframes up{from{transform:translateY(46px);opacity:.3}}
  .boxes button[aria-checked=true]{animation:pop .22s ease-out}@keyframes pop{50%{transform:scale(1.12)}}}
 .sheet h3{margin:0 0 14px;font-size:calc(1.35em*var(--hs))}
-#builder,#rec{z-index:12}#confirm{z-index:14}
+#builder,#rec{z-index:12}#confirm{z-index:70}.cbody p{margin:0 0 10px}
 label.f,.f{display:block;font-size:.85em;font-weight:600;color:var(--soft);margin:16px 0 6px}
 input[type=text],input[type=date],input[type=time],input[type=number],input[type=tel],select,textarea{width:100%;min-height:46px;font-size:16px;border:var(--bw) solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px}
 input:focus,select:focus,textarea:focus{border-color:var(--metal);outline:none}
@@ -133,14 +133,15 @@ textarea{min-height:84px;resize:vertical}
 .types button::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
 .types button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--card))}
 .types button[aria-pressed=false]{color:var(--soft)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.row>div{min-width:0}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;box-sizing:border-box;text-align:left}input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left}
 .boxes{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px 2px 6px;scrollbar-width:none}
 .boxes::-webkit-scrollbar{display:none}
 .boxes button{flex:0 0 48px;height:48px;scroll-snap-align:start;border-radius:10px;border:var(--bw) solid var(--line);background:var(--card);font-weight:700;font-variant-numeric:tabular-nums;color:var(--soft)}
 .boxes button:nth-child(-n+3){border-bottom:3px solid color-mix(in srgb,var(--metal) 25%,var(--line))}
 .boxes button:nth-child(n+8){border-bottom:3px solid color-mix(in srgb,var(--metal) 70%,var(--line))}
 .boxes button[aria-checked=true]{background:linear-gradient(135deg,var(--m1),var(--m2) 40%,var(--m3) 52%,var(--m2) 64%,var(--m1));color:var(--onMetal);border-color:transparent}
-[data-skin=gelpen] .boxes button[aria-checked=true]{border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
+[data-skin=gelpen] .boxes button[aria-checked=true]{border-color:#2ff3ff;box-shadow:2px 2px 0 #2ff3ff}
 .scale{display:flex;justify-content:space-between;font-size:.75em;color:var(--soft);margin-top:-2px}
 .actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.actions .sp{flex:1}
 .panel{background:var(--card);border:var(--bw) solid var(--line);border-radius:calc(var(--r) + 2px);padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
@@ -193,13 +194,13 @@ textarea{min-height:84px;resize:vertical}
 @media print{
  :root{--ink:#111;--soft:#555;--line:#bbb}
  body{padding:0;background:#fff!important;color:#111}
- .noprint,.tabs,.scrim,.toast,#app{display:none!important}
+ .noprint,.tabs,.scrim,.toast,#app,#scene,.lock{display:none!important}
  #report{display:block!important;color:#111}
 }
 
 /* ---- round 4: worlds ---- */
 :root{--labs:#9fb3c8}
-[data-skin=clay]{--labs:#5f7e8f}[data-skin=ivory]{--labs:#4d6f86}[data-skin=gelpen]{--labs:#ff7ad9}[data-skin=ocean]{--labs:#2f6fa1}
+[data-skin=clay]{--labs:#5f7e8f}[data-skin=ivory]{--labs:#4d6f86}[data-skin=gelpen]{--labs:#2ff3ff}[data-skin=ocean]{--labs:#2f6fa1}
 [data-mono=on]{--labs:var(--metal)}
 [data-skin=ocean]{--hf:"Outfit",var(--sys);--bf:"Outfit",var(--sys);--hs:1.02;--hw:600;--bg:#b9dcf0;--bg2:#d6ecf8;--card:#f1f8fd;--ink:#0c2f4a;--soft:#3b6683;--line:#a6cde6;--m1:#0a4c86;--m2:#1f84c6;--m3:#a6dcf7;--metal:#0e6aa6;--onMetal:#ffffff;--today:#bfe2f6;--r:18px;
 --symptom:#e0766a;--medication:#2aa88f;--appointment:#3a7bd5;--diet:#e3a23b;--sleep:#6c6bd0;--exercise:#14a3b8;--stress:#e08a4c;--cycle:#d7639c;--mental:#8d6fd1;--other:#7c8f99;color-scheme:light}
@@ -214,9 +215,9 @@ textarea{min-height:84px;resize:vertical}
 #app{position:relative;z-index:1}
 header.top{padding-top:124px;align-items:flex-end}
 [data-skin=midnight] h1,[data-skin=plum] h1,[data-skin=forest] h1{text-shadow:0 2px 14px rgba(0,0,0,.5)}
-[data-skin=clay] h1,[data-skin=ivory] h1,[data-skin=ocean] h1,[data-skin=gelpen] h1{text-shadow:0 1px 10px rgba(255,255,255,.7)}
+[data-skin=clay] h1,[data-skin=ivory] h1,[data-skin=ocean] h1{text-shadow:0 1px 10px rgba(255,255,255,.7)}[data-skin=gelpen] h1{text-shadow:0 0 14px #ff4fd8aa,0 2px 10px #000}
 [data-skin=midnight] h1 small,[data-skin=plum] h1 small,[data-skin=forest] h1 small{color:color-mix(in srgb,var(--ink) 80%,transparent)}
-[data-skin=clay] h1 small,[data-skin=ivory] h1 small,[data-skin=ocean] h1 small,[data-skin=gelpen] h1 small{color:var(--ink);opacity:.8}
+[data-skin=clay] h1 small,[data-skin=ivory] h1 small,[data-skin=ocean] h1 small{color:var(--ink);opacity:.8}[data-skin=gelpen] h1 small{color:var(--ink);opacity:.85;text-shadow:0 1px 6px #000}
 /* textures */
 [data-skin=midnight] body{background:radial-gradient(1px 1px at 20px 30px,#f6e8c655,transparent),radial-gradient(1px 1px at 90px 80px,#f6e8c640,transparent),radial-gradient(1.4px 1.4px at 150px 20px,#f6e8c650,transparent),radial-gradient(1px 1px at 60px 140px,#f6e8c630,transparent) 0 0/180px 180px,linear-gradient(#141833,#0c0f1f 60%,#12141c) fixed}
 [data-skin=plum] body{background:radial-gradient(60% 40% at 100% 30%,#5b204733,transparent),radial-gradient(50% 40% at 0% 80%,#9c5f5c22,transparent),linear-gradient(170deg,#1f1226,#1a1320 50%,#22132a) fixed}
@@ -243,7 +244,7 @@ header.top{padding-top:124px;align-items:flex-end}
 [data-skin=ocean] .cell.today{background:linear-gradient(160deg,#8fcbef,#d3ecfa)}
 [data-skin=gelpen] .panel,[data-skin=gelpen] .guide>li{transform:rotate(-.3deg)}
 [data-skin=gelpen] .panel:nth-of-type(even){transform:rotate(.35deg)}
-[data-skin=gelpen] .cell.today{background:#fff3a8}
+[data-skin=gelpen] .cell.today{background:#2a1640;border-color:#ff4fd8;box-shadow:0 0 0 1px #ff4fd8,0 0 12px #ff4fd866}
 /* scene motion */
 @media(prefers-reduced-motion:no-preference){
  #scene .tw{animation:tw 3.2s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
@@ -282,6 +283,7 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
 .osrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.osrow ol{margin:6px 0 0;padding-left:18px}.osrow li{margin:3px 0;font-size:.92em;line-height:1.35}
 .osrow>div{padding:10px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}.osrow>div.mine{border-color:var(--metal);box-shadow:0 0 0 1px var(--metal)}
 @media(max-width:380px){.osrow{grid-template-columns:1fr}}
+.scrollbox{max-height:240px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r);padding:0 12px}
 .dsel{display:grid;grid-template-columns:1.6fr .8fr 1fr;gap:8px}
 #news .news-list{margin:6px 0 10px;padding-left:18px}#news .news-list li{margin:4px 0}
 .bodymap .guide{fill:none;stroke:var(--soft);stroke-width:.5;opacity:.4;pointer-events:none}.bodymap .guide circle{fill:var(--soft)}
@@ -394,7 +396,7 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
    <div class="panel">
     <h3>Change history</h3>
     <p class="lede">Medication, doctor and diagnosis changes, newest first.</p>
-    <ul class="list" id="sChanges"></ul>
+    <ul class="list scrollbox" id="sChanges"></ul>
    </div>
    <div class="panel">
     <h3>Evening check-in</h3>
@@ -594,6 +596,7 @@ section[id^=view-]::after{width:220px;height:20px;margin:30px auto 10px;-webkit-
 <div class="scrim" id="confirm" role="alertdialog" aria-modal="true">
  <div class="sheet" style="max-width:420px">
   <h3 id="cMsg">Are you sure?</h3>
+  <div id="cBody" class="cbody" hidden></div>
   <div class="actions"><span class="sp"></span><button class="btn" id="cNo">Cancel</button><button class="btn primary" id="cYes">Yes</button></div>
  </div>
 </div>
@@ -656,7 +659,7 @@ const SKINS={
  forest:{n:"Forest & copper",d:"Pines at dusk, firefly glow",bg:"linear-gradient(#14231d,#3d3a2a 60%,#b8693c)",ink:"#ece8dc",m:["#8a4b2a","#d08a5c","#f0c3a0"],f:'"Fraunces",serif'},
  clay:{n:"Clay & sand",d:"Desert sun, earthy, no shine",bg:"radial-gradient(circle at 84% 14%,#d9774a 9%,transparent 10%),linear-gradient(#f7e4c9,#eeb98f 60%,#c98355 61%)",ink:"#3a2a1f",m:["#b0603b","#b0603b","#b0603b"],f:'"Alegreya",serif'},
  ivory:{n:"Ivory & jade",d:"Linen and leafy greenhouse",bg:"radial-gradient(ellipse 18% 10% at 96% 4%,#4c8a68 98%,transparent),radial-gradient(ellipse 12% 7% at 84% 2%,#a8d4b6 98%,transparent),#f5f0e6",ink:"#1f241f",m:["#24503b","#4c8a68","#a8d4b6"],f:'"Iowan Old Style",Georgia,serif'},
- gelpen:{n:"Gel pen",d:"Pastel, playful, a bit 90s",bg:"radial-gradient(#e6d3ff 1.3px,transparent 1.6px) 0 0/12px 12px,#fbf1ff",ink:"#35275a",m:["#ff9ad5","#b9a4ff","#8ff0d6"],f:'"Fredoka",sans-serif'},
+ gelpen:{n:"Gel pen",d:"Neon gel ink on black, very 90s",bg:"radial-gradient(#ff4fd855 1.3px,transparent 1.6px) 0 0/12px 12px,#0b0a10",ink:"#f6f2ff",m:["#ff3fd2","#b45cff","#2ff3ff"],f:'"Fredoka",sans-serif'},
  ocean:{n:"Ocean",d:"Deep blue water and open sky",bg:"linear-gradient(#4c9bd4,#a9d6ef 55%,#1f6fae 56%,#0b4778)",ink:"#0c2f4a",m:["#0a4c86","#1f84c6","#a6dcf7"],f:'"Outfit",sans-serif'}};
 const TONES=["symptom","medication","appointment","diet","sleep","exercise","stress","cycle","mental","labs","other"];
 const dark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
@@ -877,7 +880,7 @@ $("#form").onsubmit=ev=>{ev.preventDefault();if(!$("#fDate").value)return;
 $("#fDelete").onclick=()=>ask("Delete this entry?",()=>{entries=entries.filter(x=>x.id!==editing.id);save();sheet("#scrim").close();render();drawSettings();toast("Deleted")});
 
 let onYes=null;
-function ask(msg,fn,yes="Delete"){$("#cMsg").textContent=msg;$("#cYes").textContent=yes;onYes=fn;sheet("#confirm").open()}
+function ask(msg,fn,yes="Delete",body){$("#cMsg").textContent=msg;$("#cBody").hidden=!body;$("#cBody").innerHTML=body?body.map(x=>`<p>${esc(x)}</p>`).join(""):"";$("#cYes").textContent=yes;onYes=fn;sheet("#confirm").open()}
 $("#cNo").onclick=()=>sheet("#confirm").close();
 $("#cYes").onclick=()=>{sheet("#confirm").close();onYes&&onYes()};
 
@@ -891,6 +894,7 @@ function openCheckin(){
  if(on("stress"))h+=`<h4>How stressed did you feel?</h4>${boxes("ci_stress","","calm","overwhelmed")}<span class="f">What caused it?</span><div class="pills" data-k="ci_factors" data-multi="1">${STRESS.concat(S.stressFactors).map(x=>`<button type="button" aria-pressed="false" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
  if(on("medication")&&am.length)h+=`<h4>Did you take your medications?</h4><div class="medpick">${am.map(m=>`<div class="medrow"><span>${esc(m.name)}${m.dose?` <span class="empty">${esc(m.dose)}</span>`:""}</span><div class="pills" data-one="1" data-cimed="${esc(m.id)}"><button type="button" aria-pressed="false" data-v="Taken">Taken</button><button type="button" aria-pressed="false" data-v="Missed">Missed</button></div></div>`).join("")}</div>`;
  if(on("symptom"))h+=`<h4>Any symptoms today?</h4><input type="text" id="ci_sym" placeholder="e.g. Headache, joint pain" aria-label="Symptom"><span class="f">How bad was it?</span>${boxes("ci_sev","","mild","worst")}`;
+ if(on("diet"))h+=`<h4>What did you eat today?</h4><textarea id="ci_food" placeholder="One per line, e.g.&#10;Oatmeal with berries&#10;Turkey sandwich&#10;Pasta and salad" aria-label="What you ate today"></textarea><input type="number" inputmode="decimal" step="any" min="0" id="ci_water" placeholder="Glasses of water (optional)" aria-label="Glasses of water" style="margin-top:8px">`;
  if(on("exercise"))h+=`<h4>Did you move today?</h4><div class="pills" data-fill="ci_ex" style="margin-bottom:8px">${exRecent.map(x=>`<button type="button" aria-pressed="false" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div><div class="row"><input type="text" id="ci_ex" placeholder="Activity" aria-label="Activity"><input type="number" inputmode="numeric" min="0" id="ci_min" placeholder="Minutes" aria-label="Minutes"></div>`;
  if(on("appointment")){const fk=BUILT.appointment.fields;h+=`<h4>Did you have an appointment today?</h4><div class="pills" data-k="ci_appt" data-one="1"><button type="button" aria-pressed="false" data-v="Yes">Yes</button><button type="button" aria-pressed="false" data-v="No">No</button></div><div id="ciApptBox" hidden>${field(fk[0],"","appointment")}${field(fk[1],"","appointment")}</div>`}
  h+=`<h4>Anything else about today?</h4><textarea id="ci_note" placeholder="A good moment, a hard one, anything"></textarea>`;
@@ -904,6 +908,7 @@ $("#ciForm").onsubmit=ev=>{ev.preventDefault();const t=ymd(new Date()),tm=nowTim
  if(c.ci_stress||(c.ci_factors||[]).length)mk({type:"stress",level:c.ci_stress||"",factors:c.ci_factors||[]});
  $$("#ciBody [data-cimed]").forEach(g=>{const s=(g.querySelector("[aria-pressed=true]")||{}).dataset?.v,m=S.meds.find(x=>x.id===g.dataset.cimed);if(s&&m)mk({type:"medication",title:m.name,dose:m.dose||"",status:s,takenFor:m.takenFor||""})});
  if(v("ci_sym"))mk({type:"symptom",title:v("ci_sym"),severity:c.ci_sev||""});
+ {const foods=v("ci_food").split(/\n+/).map(x=>x.trim()).filter(Boolean),wat=v("ci_water");foods.forEach((f,i)=>mk({type:"diet",title:f,tags:S.diet.slice(),water:i===foods.length-1?wat:""}));if(!foods.length&&wat)mk({type:"diet",title:"Water",tags:[],water:wat})}
  if(v("ci_ex"))mk({type:"exercise",title:v("ci_ex"),minutes:v("ci_min")});
  if(c.ci_appt==="Yes"&&(c.kind||c.doctor))mk({type:"appointment",kind:c.kind||"",doctor:c.doctor||""});
  if(v("ci_note"))mk({type:"other",title:"End of day note",notes:v("ci_note")});
@@ -1112,7 +1117,7 @@ $("#sample").onclick=()=>{const t=new Date(),out=[],mk=(off,o)=>out.push({id:"ex
 $("#unsample").onclick=()=>{entries=entries.filter(e=>!e.example);for(const k of["meds","docs","dx","questions"])S[k]=S[k].filter(x=>!x.example);drawQuestions();saveS();save();refreshAll();storeInfo();toast("Example entries removed")};
 
 /* what's new after an update */
-const APP_VER="1.3",NEWS=["Pop-up screens like the evening check-in now scroll properly on phones.","Dates for medications, doctors and diagnoses now let you choose the month, day and year.","You'll see a note like this one whenever Tend gets an update."];
+const APP_VER="1.4",NEWS=["The evening check-in now asks what you ate today. Put one food or meal per line.","Gel pen has a new look: neon on black.","Setting a passcode now explains how to stay safe with backups, and \"Forgot passcode?\" works right on the passcode screen.","Doctor reports print cleanly, without the dark picture block.","Your change history now sits in its own scroll box in Settings.","Pop-up screens like the evening check-in now scroll properly on phones.","Dates for medications, doctors and diagnoses now let you choose the month, day and year.","You'll see a note like this one whenever Tend gets an update."];
 function drawNews(){const box=$("#news");if(!S.onboarded){if(S.seenVer!==APP_VER){S.seenVer=APP_VER;saveS()}box.innerHTML="";return}
  if(S.seenVer===APP_VER){box.innerHTML="";return}
  box.innerHTML=`<div class="panel" style="margin-top:14px"><h3>What's new in Tend</h3><ul class="news-list">${NEWS.map(n=>`<li>${esc(n)}</li>`).join("")}</ul><div class="actions"><button class="btn primary" id="newsOk">Got it</button></div></div>`;
@@ -1251,15 +1256,36 @@ const SC={
    const sb=[w*.69,h*.8];pot(sb[0],h*.8,70,60,[214,206,192]);
    for(const[a,L,W2,sd]of[[-1.78,h*.6,10,1],[-1.66,h*.78,12,2],[-1.5,h*.7,11,3],[-1.36,h*.5,9,4],[-1.92,h*.42,9,5],[-1.58,h*.9,13,6],[-1.72,h*.55,10,7]]){
     leafPx(sb[0]+(sd-4)*4,sb[1]+2,a,L,s=>W2*Math.pow(s<.35?.78+.22*s/.35:Math.max(0,(1-s)/.65),.75),snake(sd*13))}
-   /* right: rubber plant on two stems */
-   const rb=[w*.86,h*.82];
-   const stem=(pts)=>{for(const[lw,col]of[[5,"#4a3a28"],[3,"#6b5a3c"],[1.2,"#8f7f5a"]]){c.strokeStyle=col;c.lineWidth=lw;c.lineCap="round";c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))c.lineTo(p[0],p[1]);c.stroke()}};
-   const sA=[[rb[0],rb[1]],[rb[0]-6,h*.6],[rb[0]-14,h*.38],[rb[0]-18,h*.16],[rb[0]-20,h*.02]],sB=[[rb[0]+4,rb[1]],[rb[0]+10,h*.62],[rb[0]+22,h*.42],[rb[0]+30,h*.28]];
+   /* right: hanging creeping jenny in a ribbed slate-blue pot */
    const ovl=W2=>s=>W2*Math.pow(Math.sin(Math.PI*Math.min(1,s*1.02)),.75)*(s<.12?.6+3.3*s:1);
-   const R=seeded(17),leaves=[];const along=(P,n,from)=>{for(let i=from;i<n;i++){const t=i/n,k=Math.min(P.length-2,Math.floor(t*(P.length-1))),f=t*(P.length-1)-k,x=P[k][0]+(P[k+1][0]-P[k][0])*f,y=P[k][1]+(P[k+1][1]-P[k][1])*f,s=i%2?1:-1,L=52+R()*22,a=-Math.PI/2+s*(.75+R()*.5);leaves.push([x,y,a,L,L*.24,i>=n-1])}};
-   along(sA,9,1);along(sB,6,1);
-   /* shadows of both plants on the wall, crisp-edged */
-   for(const[x,y,a,L,W2,yg]of leaves)leafPx(x,y,a,L,ovl(W2),rubber(x*.1,yg));
+   const JS=1.4,fx=w*.84,ftop=h*.2,fpw=64*JS,fph=44*JS,FR=seeded(41);
+   c.strokeStyle="#3b4148";c.lineWidth=1;for(const dx of[-.5,0,.5]){c.beginPath();c.moveTo(fx,-2);c.lineTo(fx+dx*fpw*(dx?.98:1),ftop+(dx?1:-8));c.stroke()}
+   const jCanvas=()=>{const cv=document.createElement("canvas");cv.width=Math.round(w*dp);cv.height=Math.round(h*dp);const q=cv.getContext("2d");q.scale(dp,dp);return[cv,q]};
+   const jleaf=(q,x,y,r,ang,lit)=>{const hue=68+FR()*14,L1=lit*(.9+FR()*.2);q.save();q.translate(x,y);q.rotate(ang);
+    const g=q.createLinearGradient(-r*.6,-r*.8,r*.6,r*.8);g.addColorStop(0,`hsl(${hue-3},66%,${Math.min(64,56*L1)}%)`);g.addColorStop(1,`hsl(${hue+6},60%,${36*L1}%)`);
+    q.fillStyle=g;q.beginPath();q.moveTo(-r,0);q.bezierCurveTo(-r,-r*.95,r*.9,-r*.85,r,0);q.bezierCurveTo(r*.9,r*.85,-r,r*.95,-r,0);q.fill();q.strokeStyle="rgba(55,75,20,.4)";q.lineWidth=.35;q.stroke();
+    q.strokeStyle=`rgba(240,250,190,${.3*lit})`;q.lineWidth=.3;q.beginPath();q.moveTo(-r*.85,0);q.lineTo(r*.7,0);q.stroke();q.restore()};
+   const vineJ=(q,x0,y0,a0,len,lit)=>{len*=JS;const n=Math.round(len/(2.2*JS)),P=[[x0,y0]];let a=a0,x=x0,y=y0;const ph=FR()*6;
+    for(let i=1;i<=n;i++){a+=(Math.PI/2-a)*.09+Math.sin(i*.25+ph)*.03;x+=Math.cos(a)*2.2*JS;y+=Math.sin(a)*2.2*JS;P.push([x,y])}
+    q.strokeStyle="rgba(96,110,40,.9)";q.lineWidth=1;q.beginPath();q.moveTo(x0,y0);for(const p of P)q.lineTo(p[0],p[1]);q.stroke();
+    for(let i=3;i<P.length;i+=4){const t=i/P.length,r=(4.4-t*1.8)*JS,[px,py]=P[i],[qx,qy]=P[i-1],da=Math.atan2(py-qy,px-qx);
+     for(const s of[-1,1]){const la=da+s*(1.15+FR()*.4);jleaf(q,px+Math.cos(la)*r*1.05,py+Math.sin(la)*r*1.05,r*(.85+FR()*.25),la,lit*(1-t*.12))}}
+    jleaf(q,P[P.length-1][0],P[P.length-1][1]+1,1.8*JS,0,lit)};
+   const back=jCanvas(),front=jCanvas();
+   /* vines behind the pot that spill out at the sides */
+   for(let i=0;i<11;i++){const side=i%2?1:-1,k=FR();vineJ(back[1],fx+side*fpw*(.4+k*.12),ftop+2,side>0?.1+FR()*.4:Math.PI-.1-FR()*.4,60+FR()*80,.8)}
+   /* mound of leaves filling the top of the pot */
+   {const pts=[];for(let i=0;i<280;i++){const dx=(FR()*2-1)*fpw*.6,cap=Math.sqrt(Math.max(0,1-(dx/(fpw*.62))**2));pts.push([fx+dx,ftop+4-FR()*20*JS*cap])}pts.sort((p,q)=>p[1]-q[1]);for(const[x,y]of pts)jleaf(back[1],x,y,(4+FR()*1.4)*JS,FR()*7,.82+(ftop-y)*.01)}
+   items.push({cv:back[0],x:0,y:0,w,h});
+   {const W=Math.round(fpw*dp),H=Math.round(fph*dp),cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d"),im=x.createImageData(W,H),d=im.data,tint=[104,124,146];
+    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const v=j/H,taper=.5-.07*v-.16*Math.max(0,(v-.72)/.28)**2,u=(i/W-.5)/taper;if(Math.abs(u)>1)continue;const nz=Math.sqrt(1-u*u),df=Math.max(0,u*Lg[0]+nz*Lg[2]+.15),ang=Math.asin(u),
+     rib=v>.14?1-.13*(.5+.5*Math.cos(ang*16)):1,lip=v<.12?1.12:v<.15?.78:1,o=(j*W+i)*4,g=(G()-.5)*6,k=(.42+df*.72)*rib*lip,sp=Math.pow(Math.max(0,u*Hv[0]+nz*Hv[2]),30)*40;
+     d[o]=tint[0]*k+g+sp;d[o+1]=tint[1]*k+g+sp;d[o+2]=tint[2]*k+g+sp;d[o+3]=Math.max(0,Math.min(1,(1-Math.abs(u))*W*taper))*255*Math.min(1,(1-v)*H*.9)}
+    x.putImageData(im,0,0);items.push({cv,x:fx-fpw/2,y:ftop,w:fpw,h:fph,pot:true})}
+   /* leaves tumbling over the front rim, and vines down the front */
+   for(let i=0;i<22;i++){const dx=(FR()*2-1)*fpw*.5;jleaf(front[1],fx+dx,ftop+1+FR()*4*JS*(1-Math.abs(dx)/(fpw*.5)),(4+FR()*1.2)*JS,FR()*7,1)}
+   for(const dx of[-fpw*.34,-fpw*.08,fpw*.22]){vineJ(front[1],fx+dx,ftop+4,Math.PI/2+(dx/fpw)*1.4,55+FR()*75,1)}
+   items.push({cv:front[0],x:0,y:0,w,h});
    /* left: floating shelf with three small potted plants */
    const shY=h*.34,shX1=Math.max(200,Math.min(w*.5,240)),strokeItem=(pts,layers)=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-6,y0=Math.min(...ys)-6,W=Math.max(...xs)-x0+12,H=Math.max(...ys)-y0+12,cv=document.createElement("canvas");cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);const q=cv.getContext("2d");q.scale(dp,dp);q.lineCap=q.lineJoin="round";
     for(const[lw,col]of layers){q.strokeStyle=col;q.lineWidth=lw;q.beginPath();q.moveTo(pts[0][0]-x0,pts[0][1]-y0);for(let i=1;i<pts.length-1;i++){const mx=(pts[i][0]+pts[i+1][0])/2-x0,my=(pts[i][1]+pts[i+1][1])/2-y0;q.quadraticCurveTo(pts[i][0]-x0,pts[i][1]-y0,mx,my)}const l=pts[pts.length-1];q.lineTo(l[0]-x0,l[1]-y0);q.stroke()}items.push({cv,x:x0,y:y0,w:W,h:H})};
@@ -1286,21 +1312,20 @@ const SC={
    const sc=document.createElement("canvas");sc.width=Math.round(w*dp);sc.height=Math.round(h*dp);const q=sc.getContext("2d");q.scale(dp,dp);for(const it of items)if(!it.pot)q.drawImage(it.cv,it.x,it.y,it.w,it.h);q.globalCompositeOperation="source-in";q.fillStyle="#4a4234";q.fillRect(0,0,w,h);
    /* redraw wall region under stems: draw shadow first by compositing beneath */
    c.save();c.globalCompositeOperation="multiply";c.globalAlpha=.16;c.drawImage(sc,16,12,w,h);c.globalAlpha=.08;c.drawImage(sc,19,15,w,h);c.restore();
-   stem(sA);stem(sB);
    for(const it of items)c.drawImage(it.cv,it.x,it.y,it.w,it.h)},
   init(w,h){const r=seeded(2),d=[];for(let i=0;i<22;i++)d.push([w*(.15+r()*.5),r()*h*.8,r()*6,3+r()*6]);return{d}},
   anim(c,w,h,t,dt,P){for(const p of P.d){p[1]-=p[3]*dt*.4;p[0]+=Math.sin(t*.5+p[2])*dt*4;if(p[1]<0)p[1]=h*.8;c.globalAlpha=.25+.3*Math.sin(t+p[2]);c.fillStyle="#fff6dc";c.beginPath();c.arc(p[0],p[1],.9,0,7);c.fill()}c.globalAlpha=1}},
  gelpen:{
   base(c,w,h){const N=mkNoise(17),hz=.6;
-   paint(c,w,h,(u,v)=>{if(v<hz){const n=N(u*2.4,v*2.4,4);const[r,g,b]=hsl(300+n*160+v*60,.75,.83-n*.06);return[r,g,b,255]}
-    const d=(v-hz)/(1-hz),z=1/(d+.02),wx=(u-.5)*z*1.6,wz=z*.9,ck=(Math.floor(wx)+Math.floor(wz))&1,fog=Math.min(1,Math.exp(-d*5)*1.1);const base=ck?[60,40,105]:[248,236,255];const sky=hsl(300+v*40,.7,.86);
+   paint(c,w,h,(u,v)=>{if(v<hz){const n=N(u*2.4,v*2.4,4);const k=Math.max(0,n+.25),[r,g,b]=hsl(290+n*140+v*50,.95,.06+k*.32*(.4+v));return[r,g,b,255]}
+    const d=(v-hz)/(1-hz),z=1/(d+.02),wx=(u-.5)*z*1.6,wz=z*.9,ck=(Math.floor(wx)+Math.floor(wz))&1,fog=Math.min(1,Math.exp(-d*5)*1.1);const gx=Math.abs(wx-Math.round(wx)),gz=Math.abs(wz-Math.round(wz)),ln=Math.max(0,1-Math.min(gx,gz)*(14/(z*.5+1))),base=ck?[14,10,24]:[22,16,36];base[0]+=ln*230;base[1]+=ln*(60+((Math.floor(wz)&1)?180:0));base[2]+=ln*220;const sky=hsl(310+v*30,.9,.22);
     return[base[0]*(1-fog)+sky[0]*fog,base[1]*(1-fog)+sky[1]*fog,base[2]*(1-fog)+sky[2]*fog,255]},.6);
-   glow(c,w*.5,h*.6,w*.5,"#ffd1f0",.5);const r=seeded(23);for(let i=0;i<120;i++){const x=r()*w,y=r()*h*.58;c.fillStyle=["#fff","#fffbd1","#d6fff5"][i%3];c.globalAlpha=.4+r()*.6;c.fillRect(x,y,1.2,1.2)}c.globalAlpha=1},
+   glow(c,w*.5,h*.6,w*.55,"#ff3fd2",.35);glow(c,w*.5,h*.6,w*.25,"#2ff3ff",.22);const r=seeded(23);for(let i=0;i<120;i++){const x=r()*w,y=r()*h*.58;c.fillStyle=["#fff","#ff9df0","#9ffbff"][i%3];c.globalAlpha=.4+r()*.6;c.fillRect(x,y,1.2,1.2)}c.globalAlpha=1},
   init(){return{}},
   anim(c,w,h,t,dt,P){const ob=[[.2,.32,0,"star"],[.52,.22,1.5,"heart"],[.8,.36,3,"orb"],[.66,.1,2.2,"ring"]];
    for(const[u,v,ph,k]of ob){const bob=Math.sin(t*1.1+ph)*6,x=u*w,y=v*h+bob,floor=h*(.68+v*.25),sc=1-(floor-y)/h*.5;
     c.fillStyle=`rgba(40,20,70,${.18*sc})`;c.beginPath();c.ellipse(x,floor,18*sc,4*sc,0,0,7);c.fill();
-    c.save();c.translate(x,y);c.rotate(Math.sin(t*.6+ph)*.15);c.lineWidth=2.2;c.strokeStyle="#35275a";
+    c.save();c.translate(x,y);c.rotate(Math.sin(t*.6+ph)*.15);c.lineWidth=2.2;c.strokeStyle="#0b0a10";c.shadowColor=["#ff3fd2","#2ff3ff","#b45cff","#fff35c"][Math.floor(ph)%4];c.shadowBlur=16;
     if(k==="star"){const g=c.createRadialGradient(-5,-6,2,0,0,22);g.addColorStop(0,"#fffbd6");g.addColorStop(.6,"#ffd84a");g.addColorStop(1,"#f2a91f");c.fillStyle=g;c.beginPath();for(let i=0;i<10;i++){const rr=i%2?8:19,a=-Math.PI/2+i*Math.PI/5;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.lineJoin="round";c.fill();c.stroke()}
     else if(k==="heart"){const g=c.createRadialGradient(-6,-6,2,0,0,24);g.addColorStop(0,"#ffe0f1");g.addColorStop(.55,"#ff86c8");g.addColorStop(1,"#e0479b");c.fillStyle=g;c.beginPath();c.moveTo(0,16);c.bezierCurveTo(-26,-2,-12,-22,0,-8);c.bezierCurveTo(12,-22,26,-2,0,16);c.fill();c.stroke()}
     else if(k==="orb"){const g=c.createRadialGradient(-6,-7,1,0,0,17);g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(.3,"rgba(185,164,255,.55)");g.addColorStop(.8,"rgba(143,240,214,.5)");g.addColorStop(1,"rgba(255,154,213,.8)");c.fillStyle=g;c.beginPath();c.arc(0,0,16,0,7);c.fill();c.stroke()}
@@ -1378,9 +1403,15 @@ $("#keys").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  else if(b.id==="pinBack"){pinBuf=pinBuf.slice(0,-1);drawPin()}
  else if(b.id==="pinOk"&&pinBuf.length>=4)pinDone()};
 $("#lockCancel").onclick=()=>$("#lock").classList.remove("open");
-$("#lockForgot").onclick=()=>ask("Forgot your passcode? For your privacy it can't be recovered. You can erase everything on this device and start fresh, then restore a backup if you have one.",()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(SKEY)}catch(e){}location.reload()},"Erase and start over");
+$("#lockForgot").onclick=()=>ask("Forgot your passcode?",()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(SKEY)}catch(e){}location.reload()},"Erase and start over",[
+ "For your privacy, your passcode can't be recovered. Nobody, including us, can see or reset it.",
+ "If you've saved a backup file somewhere you can get to, you can still get your information back. Erase and start over here (or delete and redownload Tend), then go to Settings, then Back up, and choose Restore from file.",
+ "Erasing deletes everything stored in Tend on this phone. Without a backup, those entries can't be brought back."]);
 function drawLockPanel(){$("#lockState").textContent=S.lock?"A passcode is on. The app locks when you open it and after a minute away.":"No passcode yet.";$("#lockSet").textContent=S.lock?"Change passcode":"Set a passcode";$("#lockOff").hidden=!S.lock}
-$("#lockSet").onclick=()=>openLock("set");
+$("#lockSet").onclick=()=>ask("Before you set a passcode",()=>openLock("set"),"I understand, set it",[
+ "For your privacy, Tend can't recover a forgotten passcode. Nobody, including us, can reset it, and without it you can't get back into your entries.",
+ "We recommend saving a backup file (Settings, then Back up) and your doctor reports often, somewhere you can always get to, like iCloud Drive, Google Drive or an email to yourself.",
+ "If you ever forget your passcode, you can delete and redownload Tend, then use your backup file to restore all of your entries."]);
 $("#lockOff").onclick=()=>ask("Turn off the passcode?",()=>{S.lock=null;saveS();drawLockPanel()},"Turn off");
 document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(S.lock&&hiddenAt&&Date.now()-hiddenAt>60000)openLock("unlock")});
 
